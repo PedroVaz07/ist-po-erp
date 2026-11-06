@@ -11,15 +11,25 @@ class Erp implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
 
-    //FIXME maybe define attributes
-    //FIXME maybe implement constructor
-    //FIXME maybe implement methods
+    private int _day = 1;
+
+    // FIXME maybe implement constructor
+
+    public void advanceDays(int days) {
+        if (days > 0) {
+            _day = _day + days;
+        }
+    }
+
+    public int getDay() {
+        return _day;
+    }
 
     // --- text file import --------------------------------------------------
 
     void importFile(String filename) throws UnrecognizedEntryException, IOException
-                       /* FIXME maybe other exceptions */ {
-        //FIXME implement method
+    /* FIXME maybe other exceptions */ {
+        // FIXME implement method
     }
 
 }

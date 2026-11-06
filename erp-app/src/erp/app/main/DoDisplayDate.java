@@ -12,12 +12,13 @@ class DoDisplayDate extends Command<ErpManager> {
 
     DoDisplayDate(ErpManager receiver) {
         super(Label.DISPLAY_DATE, receiver);
-	//FIXME maybe define fields
+        // FIXME maybe define fields
     }
 
     @Override
     protected final void execute() throws CommandException {
-        //FIXME implement command
+        _display.addLine(Message.currentDate(_receiver.getDay()));
+
     }
 
 }
