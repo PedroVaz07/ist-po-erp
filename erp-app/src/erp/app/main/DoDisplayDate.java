@@ -17,7 +17,7 @@ class DoDisplayDate extends Command<ErpManager> {
 
     @Override
     protected final void execute() throws CommandException {
-        _display.addLine(Message.currentDate(_receiver.getDay()));
+        _display.addLine(Message.currentDate(_receiver.currentDate()));
 
     }
 

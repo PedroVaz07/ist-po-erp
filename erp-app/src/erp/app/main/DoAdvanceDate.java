@@ -19,7 +19,7 @@ class DoAdvanceDate extends Command<ErpManager> {
 
     @Override
     protected final void execute() throws CommandException {
-        _receiver.advanceDays(integerField("days"));
+        _receiver.advanceDate(integerField("days"));
 
     }
 

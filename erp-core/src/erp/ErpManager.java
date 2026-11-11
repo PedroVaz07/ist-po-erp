@@ -33,12 +33,12 @@ public class ErpManager {
         // FIXME implement method
     }
 
-    public void advanceDays(int days) {
-        _erp.advanceDays(days);
+    public void advanceDate(int days) {
+        _erp.advanceDate(days);
     }
 
-    public int getDay() {
-        return _erp.getDay();
+    public int currentDate() {
+        return _erp.currentDate();
     }
 
     public void importFile(String filename) throws ImportFileException {
