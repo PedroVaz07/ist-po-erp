@@ -3,6 +3,10 @@ package erp;
 import erp.exceptions.*;
 import java.io.*;
 //FIXME maybe import classes
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.naming.InvalidNameException;
 
 /**
  * The façade of the ERP core: the single entry point through which the
@@ -41,11 +45,23 @@ public class ErpManager {
         return _erp.currentDate();
     }
 
+    public int registerCompany(String name) throws InvalidRegistrationException {
+        return _erp.registerCompany(name).getId();
+    }
+
+    public String showCompany(int id) throws UnknownCompanyException {
+        return _erp.showCompany(id);
+    }
+
+    public List<String> showCompanies() {
+        return _erp.showCompanies();
+    }
+
     public void importFile(String filename) throws ImportFileException {
         try {
             if (filename != null && !filename.isEmpty())
                 _erp.importFile(filename);
-        } catch (IOException | UnrecognizedEntryException /* FIXME maybe other exceptions */ e) {
+        } catch (IOException | UnrecognizedEntryException | InvalidRegistrationException e) {
             throw new ImportFileException(filename, e);
         }
     }

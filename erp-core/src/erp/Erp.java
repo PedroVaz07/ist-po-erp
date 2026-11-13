@@ -1,8 +1,14 @@
 package erp;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+
 import erp.exceptions.*;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.Serializable;
 // FIXME maybe import classes
@@ -28,18 +34,52 @@ class Erp implements Serializable {
         return _day;
     }
 
-    public Company registerCompany(String name) {
+    public Company registerCompany(String name) throws InvalidRegistrationException {
+        if (name.isBlank()) {
+            throw new InvalidRegistrationException();
+        }
         Company company = new Company(_contId, name);
         _companyMap.put(company.getId(), company);
         _contId++;
         return company;
     }
 
-    // --- text file import --------------------------------------------------
+    public String showCompany(int id) throws UnknownCompanyException {
+        Company company = _companyMap.get(id);
+        if (company == null) {
+            throw new UnknownCompanyException(id);
+        }
+        return company.toString();
+    }
 
-    void importFile(String filename) throws UnrecognizedEntryException, IOException
-    /* FIXME maybe other exceptions */ {
-        // FIXME implement method
+    public List<String> showCompanies() {
+        List<String> result = new ArrayList<>();
+        for (Company c : _companyMap.values()) {
+            result.add(c.toString());
+        }
+        return result;
+    }
+
+    // --- text file import --------------------------------------------------
+    private void process(String[] fields) throws InvalidRegistrationException {
+        switch (fields[0]) {
+            case "COMPANY":
+                registerCompany(fields[1]);
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    void importFile(String filename) throws UnrecognizedEntryException, IOException, InvalidRegistrationException {
+        try (var reader = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                var fields = line.split(":");
+                process(fields);
+            }
+        }
     }
 
 }

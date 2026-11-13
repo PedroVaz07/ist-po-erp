@@ -2,9 +2,9 @@ package erp.app.exceptions;
 
 import pt.tecnico.uilib.menus.CommandException;
 
-
 /**
- * Represents an error indicating that the data provided for the registration of a new
+ * Represents an error indicating that the data provided for the registration of
+ * a new
  * company is invalid.
  */
 public class CompanyRegistrationFailedException extends CommandException {

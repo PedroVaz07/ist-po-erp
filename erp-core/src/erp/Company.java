@@ -21,4 +21,5 @@ public class Company implements Serializable {
     public String toString() {
         return _id + " - " + _name;
     }
+
 }
