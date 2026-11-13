@@ -1,6 +1,7 @@
 package erp;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -18,11 +19,12 @@ class Erp implements Serializable {
 
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
+    // Company
     private int _contId = 1;
     private int _day = 1;
     private Map<Integer, Company> _companyMap = new TreeMap<>();
-
-    // FIXME maybe implement constructor
+    // Client
+    private Map<String, Client> _clientMap = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
     public void advanceDate(int days) {
         if (days > 0) {
@@ -33,6 +35,8 @@ class Erp implements Serializable {
     public int currentDate() {
         return _day;
     }
+
+    // COMPANY
 
     public Company registerCompany(String name) throws InvalidRegistrationException {
         if (name.isBlank()) {
@@ -60,12 +64,45 @@ class Erp implements Serializable {
         return result;
     }
 
+    // CLIENT
+
+    public Client registerClient(String name, String email) throws InvalidRegistrationException {
+        if (name.isBlank() || email.isBlank() || _clientMap.containsKey(email)) {
+            throw new InvalidRegistrationException();
+        }
+        Client client = new Client(email, name);
+        _clientMap.put(client.getEmail(), client);
+        return client;
+    }
+
+    public String showClient(String email, EntityVisitor visitor) throws UnknownClientException {
+        Client client = _clientMap.get(email);
+        if (client == null) {
+            throw new UnknownClientException(email);
+        }
+        return client.accept(visitor);
+    }
+
+    public List<String> showClients(EntityVisitor visitor) {
+        List<Client> clients = new ArrayList<>(_clientMap.values());
+        clients.sort(Comparator.comparing((Client c) -> c.getName(), String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(c -> c.getEmail(), String.CASE_INSENSITIVE_ORDER));
+        List<String> result = new ArrayList<>();
+        for (Client c : clients) {
+            result.add(c.accept(visitor));
+        }
+        return result;
+    }
+
     // --- text file import --------------------------------------------------
     private void process(String[] fields) throws InvalidRegistrationException {
         switch (fields[0]) {
             case "COMPANY":
                 registerCompany(fields[1]);
                 break;
+
+            case "CLIENT":
+                registerClient(fields[1], fields[2]);
 
             default:
                 break;
