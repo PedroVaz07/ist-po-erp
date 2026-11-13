@@ -44,18 +44,18 @@ class Erp implements Serializable {
         return company;
     }
 
-    public String showCompany(int id) throws UnknownCompanyException {
+    public String showCompany(int id, EntityVisitor visitor) throws UnknownCompanyException {
         Company company = _companyMap.get(id);
         if (company == null) {
             throw new UnknownCompanyException(id);
         }
-        return company.toString();
+        return company.accept(visitor);
     }
 
-    public List<String> showCompanies() {
+    public List<String> showCompanies(EntityVisitor visitor) {
         List<String> result = new ArrayList<>();
         for (Company c : _companyMap.values()) {
-            result.add(c.toString());
+            result.add(c.accept(visitor));
         }
         return result;
     }

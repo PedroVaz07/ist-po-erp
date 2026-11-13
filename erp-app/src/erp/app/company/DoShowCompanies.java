@@ -3,6 +3,7 @@ package erp.app.company;
 import java.util.List;
 
 import erp.ErpManager;
+import erp.app.TextVisitor;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
 
@@ -17,8 +18,8 @@ class DoShowCompanies extends Command<ErpManager> {
 
     @Override
     protected final void execute() throws CommandException {
-        List<String> listCompanies = _receiver.showCompanies();
-        for (String company : listCompanies) {
+        List<String> companies = _receiver.showCompanies(new TextVisitor());
+        for (String company : companies) {
             _display.addLine(company);
         }
     }

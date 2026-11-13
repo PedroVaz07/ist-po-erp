@@ -49,12 +49,12 @@ public class ErpManager {
         return _erp.registerCompany(name).getId();
     }
 
-    public String showCompany(int id) throws UnknownCompanyException {
-        return _erp.showCompany(id);
+    public String showCompany(int id, EntityVisitor visitor) throws UnknownCompanyException {
+        return _erp.showCompany(id, visitor);
     }
 
-    public List<String> showCompanies() {
-        return _erp.showCompanies();
+    public List<String> showCompanies(EntityVisitor visitor) {
+        return _erp.showCompanies(visitor);
     }
 
     public void importFile(String filename) throws ImportFileException {

@@ -2,6 +2,7 @@ package erp;
 
 import java.io.Serializable;
 
+/** A company, which supplies products and is identified by a number. */
 public class Company implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 20261111558L;
@@ -13,13 +14,16 @@ public class Company implements Serializable {
         _name = name;
     }
 
+    public String accept(EntityVisitor visitor) {
+        return visitor.visitCompany(this);
+    }
+
     public int getId() {
         return _id;
     }
 
-    @Override
-    public String toString() {
-        return _id + " - " + _name;
+    public String getName() {
+        return _name;
     }
 
 }
