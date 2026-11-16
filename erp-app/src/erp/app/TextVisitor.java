@@ -6,6 +6,9 @@ import java.util.Locale;
 
 import erp.Client;
 import erp.EntityVisitor;
+import erp.ImportedProduct;
+import erp.NationalProduct;
+import erp.Product;
 
 /** Produces the textual format of each entity required by the application. */
 public class TextVisitor implements EntityVisitor {
@@ -19,5 +22,25 @@ public class TextVisitor implements EntityVisitor {
     public String visitClient(Client client) {
         return client.getEmail() + " - " + client.getName() + " - "
                 + String.format(Locale.US, "%.2f", client.getTotalSpent());
+    }
+
+    @Override
+    public String visitNationalProduct(NationalProduct product) {
+        return productFields(product, "NACIONAL");
+    }
+
+    @Override
+    public String visitImportedProduct(ImportedProduct product) {
+        return productFields(product, "IMPORTADO") + " - " + product.getCountry() + " - " + product.getTax();
+    }
+
+    private String productFields(Product product, String type) {
+        return product.getId() + " - " + type + " - " + product.getName() + " - " + product.getCategory()
+                + " - " + money(product.getBasePrice()) + " - " + money(product.recommendedPrice())
+                + " - " + product.getEta() + " - " + product.totalUnits();
+    }
+
+    private String money(double value) {
+        return String.format(Locale.US, "%.2f", value);
     }
 }

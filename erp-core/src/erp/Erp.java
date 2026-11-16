@@ -20,11 +20,14 @@ class Erp implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202608261200L;
     // Company
-    private int _contId = 1;
+    private int _contCompanyId = 1;
     private int _day = 1;
     private Map<Integer, Company> _companyMap = new TreeMap<>();
     // Client
     private Map<String, Client> _clientMap = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    // Product
+    private Map<Integer, Product> _ProductMap = new TreeMap<>();
+    private int _contProductId = 1;
 
     public void advanceDate(int days) {
         if (days > 0) {
@@ -42,9 +45,9 @@ class Erp implements Serializable {
         if (name.isBlank()) {
             throw new InvalidRegistrationException();
         }
-        Company company = new Company(_contId, name);
+        Company company = new Company(_contCompanyId, name);
         _companyMap.put(company.getId(), company);
-        _contId++;
+        _contCompanyId++;
         return company;
     }
 
@@ -94,6 +97,65 @@ class Erp implements Serializable {
         return result;
     }
 
+    // Product
+
+    public NationalProduct registerNationalProduct(String name, String category, int basePrice,
+            int eta)
+            throws InvalidRegistrationException {
+        if (name.isBlank() || basePrice <= 0 || eta < 0) {
+            throw new InvalidRegistrationException();
+        }
+        NationalProduct product = new NationalProduct(_contProductId, name, Category.valueOf(category),
+                basePrice, eta);
+        _ProductMap.put(product.getId(), product);
+        _contProductId++;
+        return product;
+    }
+
+    public ImportedProduct registerImportedProduct(String name, String category, int basePrice,
+            int eta,
+            String country,
+            double tax) throws InvalidRegistrationException {
+        if (name.isBlank() || basePrice <= 0 || eta < 0 || country.isBlank() || tax < 0) {
+            throw new InvalidRegistrationException();
+        }
+        ImportedProduct product = new ImportedProduct(_contProductId, name, Category.valueOf(category),
+                basePrice, eta,
+                country,
+                tax);
+        _ProductMap.put(product.getId(), product);
+        _contProductId++;
+        return product;
+    }
+
+    public String showProduct(int id, EntityVisitor visitor) throws UnknownProductException {
+        Product product = _ProductMap.get(id);
+        if (product == null) {
+            throw new UnknownProductException(id);
+        }
+        return product.accept(visitor);
+    }
+
+    public List<String> showProducts(EntityVisitor visitor) {
+        List<String> result = new ArrayList<>();
+        for (Product product : _ProductMap.values()) {
+            result.add(product.accept(visitor));
+        }
+        return result;
+    }
+
+    public List<String> getProductTypes() {
+        return List.of("NACIONAL", "IMPORTADO");
+    }
+
+    public List<String> getCategories() {
+        List<String> result = new ArrayList<>();
+        for (Category c : Category.values()) {
+            result.add(c.name());
+        }
+        return result;
+    }
+
     // --- text file import --------------------------------------------------
     private void process(String[] fields) throws InvalidRegistrationException {
         switch (fields[0]) {
@@ -103,6 +165,17 @@ class Erp implements Serializable {
 
             case "CLIENT":
                 registerClient(fields[1], fields[2]);
+                break;
+
+            case "NATIONAL":
+                registerNationalProduct(fields[1], fields[3], Integer.parseInt(fields[2]),
+                        Integer.parseInt(fields[4]));
+                break;
+
+            case "IMPORTED":
+                registerImportedProduct(fields[1], fields[3], Integer.parseInt(fields[2]),
+                        Integer.parseInt(fields[4]), fields[5], Double.parseDouble(fields[6]));
+                break;
 
             default:
                 break;

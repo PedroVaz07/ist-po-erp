@@ -5,4 +5,8 @@ public interface EntityVisitor {
     String visitCompany(Company company);
 
     String visitClient(Client client);
+
+    String visitNationalProduct(NationalProduct product);
+
+    String visitImportedProduct(ImportedProduct product);
 }

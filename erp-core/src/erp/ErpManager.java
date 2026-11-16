@@ -79,6 +79,32 @@ public class ErpManager {
         }
     }
 
-    // FIXME implement other methods
+    // Product
+
+    public int registerNationalProduct(String name, String category, int basePrice, int eta)
+            throws InvalidRegistrationException {
+        return _erp.registerNationalProduct(name, category, basePrice, eta).getId();
+    }
+
+    public int registerImportedProduct(String name, String category, int basePrice, int eta,
+            String country, double tax) throws InvalidRegistrationException {
+        return _erp.registerImportedProduct(name, category, basePrice, eta, country, tax).getId();
+    }
+
+    public String showProduct(int id, EntityVisitor visitor) throws UnknownProductException {
+        return _erp.showProduct(id, visitor);
+    }
+
+    public List<String> showProducts(EntityVisitor visitor) {
+        return _erp.showProducts(visitor);
+    }
+
+    public List<String> getProductTypes() {
+        return _erp.getProductTypes();
+    }
+
+    public List<String> getCategories() {
+        return _erp.getCategories();
+    }
 
 }
