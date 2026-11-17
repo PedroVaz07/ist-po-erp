@@ -1,6 +1,8 @@
 package erp;
 
 import java.io.Serializable;
+import java.util.List;
+import java.util.ArrayList;
 
 public abstract class Product implements Serializable {
     @java.io.Serial
@@ -10,6 +12,7 @@ public abstract class Product implements Serializable {
     private final Category _category;
     private final int _basePrice;
     private final int _eta;
+    private List<Supply> _supplies = new ArrayList<>();
 
     public Product(int id, String name, Category category, int basePrice, int eta) {
         _id = id;
@@ -43,9 +46,15 @@ public abstract class Product implements Serializable {
     }
 
     public int totalUnits() {
-        return 0;
+        int total = 0;
+        for (Supply s : _supplies)
+            total += s.getUnits();
+        return total;
     }
 
     public abstract double recommendedPrice();
 
+    public void addSupply(Supply supply) {
+        _supplies.add(supply);
+    }
 }

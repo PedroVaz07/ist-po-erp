@@ -156,6 +156,12 @@ class Erp implements Serializable {
         return result;
     }
 
+    // Supply
+
+    public boolean changeInventory(int companyId, int productId, int amount, double factor) {
+
+    }
+
     // --- text file import --------------------------------------------------
     private void process(String[] fields) throws InvalidRegistrationException {
         switch (fields[0]) {

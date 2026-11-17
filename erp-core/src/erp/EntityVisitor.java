@@ -9,4 +9,6 @@ public interface EntityVisitor {
     String visitNationalProduct(NationalProduct product);
 
     String visitImportedProduct(ImportedProduct product);
+
+    String visitSupply(Supply supply);
 }

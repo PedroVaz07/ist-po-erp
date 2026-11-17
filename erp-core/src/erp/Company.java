@@ -1,5 +1,8 @@
 package erp;
 
+import java.util.TreeMap;
+import java.util.Collection;
+import java.util.Map;
 import java.io.Serializable;
 
 /** A company, which supplies products and is identified by a number. */
@@ -8,6 +11,7 @@ public class Company implements Serializable {
     private static final long serialVersionUID = 20261111558L;
     private final int _id;
     private String _name;
+    private final Map<Integer, Supply> _supplies = new TreeMap<>();
 
     public Company(int id, String name) {
         _id = id;
@@ -24,6 +28,18 @@ public class Company implements Serializable {
 
     public String getName() {
         return _name;
+    }
+
+    public void addSupply(Supply supply) {
+        _supplies.put(supply.getProduct().getId(), supply);
+    }
+
+    public Supply getSupply(int id) {
+        return _supplies.get(id);
+    }
+
+    public Collection<Supply> getSupplies() {
+        return _supplies.values();
     }
 
 }

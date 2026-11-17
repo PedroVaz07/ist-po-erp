@@ -9,6 +9,7 @@ import erp.EntityVisitor;
 import erp.ImportedProduct;
 import erp.NationalProduct;
 import erp.Product;
+import erp.Supply;
 
 /** Produces the textual format of each entity required by the application. */
 public class TextVisitor implements EntityVisitor {
@@ -42,5 +43,11 @@ public class TextVisitor implements EntityVisitor {
 
     private String money(double value) {
         return String.format(Locale.US, "%.2f", value);
+    }
+
+    @Override
+    public String visitSupply(Supply supply) {
+        return supply.getCompany().getId() + " - " + supply.getProduct().getId() + " - " + supply.getUnits() + " - "
+                + supply.getFactor() + " - " + money(supply.sellingPrice());
     }
 }
