@@ -158,12 +158,58 @@ class Erp implements Serializable {
 
     // Supply
 
-    public boolean changeInventory(int companyId, int productId, int amount, double factor) {
+    public boolean changeInventory(int companyId, int productId, int amount, double factor) throws UnknownCompanyException, UnknownProductException {
+        Company company = _companyMap.get(companyId);
+        if (company == null) {
+            throw new UnknownCompanyException(companyId);
+        }
 
+        Product product = _ProductMap.get(productId);
+        if (product == null) {
+            throw new UnknownProductException(productId);
+        }
+
+        if (factor <= 0) return false;
+
+        Supply supply = company.getSupply(productId);
+
+        if (supply == null) {
+            if (amount <= 0) {
+                return false;
+            }
+
+            else {
+                supply = new Supply(company, product, amount, factor);
+                company.addSupply(supply);
+                product.addSupply(supply);
+            }
+
+            return true;
+        }
+
+        if (supply.getUnits() + amount < 0) return false;
+
+        supply.change(amount, factor);
+
+        return true;
+    }
+
+    public List<String> showCompanyProducts(int companyId, EntityVisitor visitor) throws UnknownCompanyException {
+        Company company = _companyMap.get(companyId);
+        if (company == null) {
+            throw new UnknownCompanyException(companyId);
+        }
+
+        List<String> result = new ArrayList<>();
+        for (Supply s : company.getSupplies()) {
+            if (s.getUnits() > 0) result.add(s.accept(visitor));
+        }
+
+        return result;
     }
 
     // --- text file import --------------------------------------------------
-    private void process(String[] fields) throws InvalidRegistrationException {
+    private void process(String[] fields) throws InvalidRegistrationException, UnknownCompanyException, UnknownProductException {
         switch (fields[0]) {
             case "COMPANY":
                 registerCompany(fields[1]);
@@ -183,12 +229,18 @@ class Erp implements Serializable {
                         Integer.parseInt(fields[4]), fields[5], Double.parseDouble(fields[6]));
                 break;
 
+            case "SUPPLY":
+                changeInventory(Integer.parseInt(fields[1]), Integer.parseInt(fields[2]),
+                                Integer.parseInt(fields[3]), Double.parseDouble(fields[4]));
+                break;
+
             default:
                 break;
         }
     }
 
-    void importFile(String filename) throws UnrecognizedEntryException, IOException, InvalidRegistrationException {
+    void importFile(String filename) throws UnrecognizedEntryException, IOException, InvalidRegistrationException, 
+                                            UnknownCompanyException, UnknownProductException {
         try (var reader = new BufferedReader(new FileReader(filename))) {
             String line;
             while ((line = reader.readLine()) != null) {

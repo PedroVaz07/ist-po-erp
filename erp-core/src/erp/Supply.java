@@ -2,7 +2,7 @@ package erp;
 
 import java.io.Serializable;
 
-public abstract class Supply implements Serializable {
+public class Supply implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202617111349L;
 

@@ -74,7 +74,7 @@ public class ErpManager {
         try {
             if (filename != null && !filename.isEmpty())
                 _erp.importFile(filename);
-        } catch (IOException | UnrecognizedEntryException | InvalidRegistrationException e) {
+        } catch (IOException | UnrecognizedEntryException | InvalidRegistrationException | UnknownCompanyException | UnknownProductException e) {
             throw new ImportFileException(filename, e);
         }
     }
@@ -107,4 +107,13 @@ public class ErpManager {
         return _erp.getCategories();
     }
 
+    // Supply 
+
+    public boolean changeInventory(int companyId, int productId, int amount, double factor) throws UnknownCompanyException, UnknownProductException {
+        return _erp.changeInventory(companyId, productId, amount, factor);
+    }
+
+    public List<String> showCompanyProducts(int companyId, EntityVisitor visitor) throws UnknownCompanyException {
+        return _erp.showCompanyProducts(companyId, visitor);
+    }
 }
