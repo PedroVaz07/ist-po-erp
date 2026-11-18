@@ -1,0 +1,11 @@
+package erp;
+
+public class ByName implements SearchCriterion {
+    @java.io.Serial
+    private static final long serialVersionUID = 202611181523L;
+
+    @Override
+    public boolean matches(Product product, String term) {
+        return product.getName().equalsIgnoreCase(term);
+    }
+}

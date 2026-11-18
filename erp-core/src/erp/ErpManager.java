@@ -17,21 +17,43 @@ public class ErpManager {
 
     /** The object doing all the actual work. */
     private Erp _erp = new Erp();
+    /** The file associated with the current state, or null if none. */
+    private String _filename = null;
 
     // FIXME maybe define constructors
 
     // --- persistence -------------------------------------------------------
 
     public void save() throws MissingFileAssociationException, IOException {
-        // FIXME implement method
+        if (_filename == null) {
+            throw new MissingFileAssociationException();
+        }
+        if (!_erp.hasChanges()) {
+            return;
+        }
+        try (var oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(_filename)))) {
+            oos.writeObject(_erp);
+        }
+        _erp.markSaved();
     }
 
     public void saveAs(String filename) throws MissingFileAssociationException, IOException {
-        // FIXME implement method
+        _filename = filename;
+        save();
     }
 
     public void load(String filename) throws UnavailableFileException {
-        // FIXME implement method
+        try (var ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(filename)))) {
+            _erp = (Erp) ois.readObject();
+            _filename = filename;
+            _erp.markSaved();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new UnavailableFileException(filename);
+        }
+    }
+
+    public boolean hasChanges() {
+        return _erp.hasChanges();
     }
 
     public void advanceDate(int days) {
@@ -74,7 +96,8 @@ public class ErpManager {
         try {
             if (filename != null && !filename.isEmpty())
                 _erp.importFile(filename);
-        } catch (IOException | UnrecognizedEntryException | InvalidRegistrationException | UnknownCompanyException | UnknownProductException e) {
+        } catch (IOException | UnrecognizedEntryException | InvalidRegistrationException | UnknownCompanyException
+                | UnknownProductException e) {
             throw new ImportFileException(filename, e);
         }
     }
@@ -107,9 +130,18 @@ public class ErpManager {
         return _erp.getCategories();
     }
 
-    // Supply 
+    public List<String> getSearchCriteria() {
+        return _erp.getSearchCriteria();
+    }
 
-    public boolean changeInventory(int companyId, int productId, int amount, double factor) throws UnknownCompanyException, UnknownProductException {
+    public List<String> search(String criterion, String term, EntityVisitor visitor) {
+        return _erp.search(criterion, term, visitor);
+    }
+
+    // Supply
+
+    public boolean changeInventory(int companyId, int productId, int amount, double factor)
+            throws UnknownCompanyException, UnknownProductException {
         return _erp.changeInventory(companyId, productId, amount, factor);
     }
 

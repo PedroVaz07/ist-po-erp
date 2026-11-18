@@ -28,15 +28,35 @@ class Erp implements Serializable {
     // Product
     private Map<Integer, Product> _ProductMap = new TreeMap<>();
     private int _contProductId = 1;
+    // SearchCriterion
+    private Map<String, SearchCriterion> _criterionMap = new TreeMap<>();
+
+    /** Whether the state changed since it was last saved or loaded. */
+    private boolean _changed = false;
+
+    Erp() {
+        _criterionMap.put("NOME", new ByName());
+        _criterionMap.put("CATEGORIA", new ByCategory());
+        _criterionMap.put("ORIGEM", new ByOrigin());
+    }
 
     public void advanceDate(int days) {
         if (days > 0) {
             _day = _day + days;
+            _changed = true;
         }
     }
 
     public int currentDate() {
         return _day;
+    }
+
+    public boolean hasChanges() {
+        return _changed;
+    }
+
+    public void markSaved() {
+        _changed = false;
     }
 
     // COMPANY
@@ -48,6 +68,7 @@ class Erp implements Serializable {
         Company company = new Company(_contCompanyId, name);
         _companyMap.put(company.getId(), company);
         _contCompanyId++;
+        _changed = true;
         return company;
     }
 
@@ -75,6 +96,7 @@ class Erp implements Serializable {
         }
         Client client = new Client(email, name);
         _clientMap.put(client.getEmail(), client);
+        _changed = true;
         return client;
     }
 
@@ -109,6 +131,7 @@ class Erp implements Serializable {
                 basePrice, eta);
         _ProductMap.put(product.getId(), product);
         _contProductId++;
+        _changed = true;
         return product;
     }
 
@@ -125,6 +148,7 @@ class Erp implements Serializable {
                 tax);
         _ProductMap.put(product.getId(), product);
         _contProductId++;
+        _changed = true;
         return product;
     }
 
@@ -158,7 +182,8 @@ class Erp implements Serializable {
 
     // Supply
 
-    public boolean changeInventory(int companyId, int productId, int amount, double factor) throws UnknownCompanyException, UnknownProductException {
+    public boolean changeInventory(int companyId, int productId, int amount, double factor)
+            throws UnknownCompanyException, UnknownProductException {
         Company company = _companyMap.get(companyId);
         if (company == null) {
             throw new UnknownCompanyException(companyId);
@@ -169,7 +194,8 @@ class Erp implements Serializable {
             throw new UnknownProductException(productId);
         }
 
-        if (factor <= 0) return false;
+        if (factor <= 0)
+            return false;
 
         Supply supply = company.getSupply(productId);
 
@@ -183,15 +209,31 @@ class Erp implements Serializable {
                 company.addSupply(supply);
                 product.addSupply(supply);
             }
-
+            _changed = true;
             return true;
         }
 
-        if (supply.getUnits() + amount < 0) return false;
+        if (supply.getUnits() + amount < 0)
+            return false;
 
         supply.change(amount, factor);
-
+        _changed = true;
         return true;
+    }
+
+    public List<String> getSearchCriteria() {
+        return new ArrayList<>(_criterionMap.keySet());
+    }
+
+    public List<String> search(String criterion, String term, EntityVisitor visitor) {
+        SearchCriterion searchCriterion = _criterionMap.get(criterion);
+        List<String> result = new ArrayList<>();
+        for (Product product : _ProductMap.values()) {
+            if (searchCriterion.matches(product, term)) {
+                result.add(product.accept(visitor));
+            }
+        }
+        return result;
     }
 
     public List<String> showCompanyProducts(int companyId, EntityVisitor visitor) throws UnknownCompanyException {
@@ -202,14 +244,16 @@ class Erp implements Serializable {
 
         List<String> result = new ArrayList<>();
         for (Supply s : company.getSupplies()) {
-            if (s.getUnits() > 0) result.add(s.accept(visitor));
+            if (s.getUnits() > 0)
+                result.add(s.accept(visitor));
         }
 
         return result;
     }
 
     // --- text file import --------------------------------------------------
-    private void process(String[] fields) throws InvalidRegistrationException, UnknownCompanyException, UnknownProductException {
+    private void process(String[] fields)
+            throws InvalidRegistrationException, UnknownCompanyException, UnknownProductException {
         switch (fields[0]) {
             case "COMPANY":
                 registerCompany(fields[1]);
@@ -231,7 +275,7 @@ class Erp implements Serializable {
 
             case "SUPPLY":
                 changeInventory(Integer.parseInt(fields[1]), Integer.parseInt(fields[2]),
-                                Integer.parseInt(fields[3]), Double.parseDouble(fields[4]));
+                        Integer.parseInt(fields[3]), Double.parseDouble(fields[4]));
                 break;
 
             default:
@@ -239,8 +283,8 @@ class Erp implements Serializable {
         }
     }
 
-    void importFile(String filename) throws UnrecognizedEntryException, IOException, InvalidRegistrationException, 
-                                            UnknownCompanyException, UnknownProductException {
+    void importFile(String filename) throws UnrecognizedEntryException, IOException, InvalidRegistrationException,
+            UnknownCompanyException, UnknownProductException {
         try (var reader = new BufferedReader(new FileReader(filename))) {
             String line;
             while ((line = reader.readLine()) != null) {

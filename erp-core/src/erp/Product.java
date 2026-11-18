@@ -57,4 +57,9 @@ public abstract class Product implements Serializable {
     public void addSupply(Supply supply) {
         _supplies.add(supply);
     }
+
+    public boolean hasOrigin(String country) {
+        return false;
+    }
+
 }

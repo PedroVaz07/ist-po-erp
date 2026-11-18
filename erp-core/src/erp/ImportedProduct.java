@@ -31,4 +31,8 @@ public class ImportedProduct extends Product {
         return _tax;
     }
 
+    @Override
+    public boolean hasOrigin(String country) {
+        return _country.equalsIgnoreCase(country);
+    }
 }
