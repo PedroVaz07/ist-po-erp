@@ -1,5 +1,6 @@
 package erp;
 
+/** A national product: its recommended price depends on the units available in all companies. */
 public class NationalProduct extends Product {
 
     @java.io.Serial

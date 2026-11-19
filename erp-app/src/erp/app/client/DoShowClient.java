@@ -8,7 +8,6 @@ import erp.exceptions.InvalidRegistrationException;
 import erp.exceptions.UnknownClientException;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Shows one client, given its identifier (an e-mail address).

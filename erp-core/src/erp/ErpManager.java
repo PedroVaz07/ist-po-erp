@@ -1,5 +1,6 @@
 package erp;
 
+import erp.basket.Basket;
 import erp.exceptions.*;
 import java.io.*;
 
@@ -19,8 +20,6 @@ public class ErpManager {
     private Erp _erp = new Erp();
     /** The file associated with the current state, or null if none. */
     private String _filename = null;
-
-    // FIXME maybe define constructors
 
     // --- persistence -------------------------------------------------------
 
@@ -92,10 +91,15 @@ public class ErpManager {
         return _erp.showClients(visitor);
     }
 
+    public Basket getBasket(String email, int companyId) throws UnknownClientException, UnknownCompanyException {
+        return _erp.getBasket(email, companyId);
+    }
+
     public void importFile(String filename) throws ImportFileException {
         try {
-            if (filename != null && !filename.isEmpty())
+            if (filename != null && !filename.isEmpty()) {
                 _erp.importFile(filename);
+            }
         } catch (IOException | UnrecognizedEntryException | InvalidRegistrationException | UnknownCompanyException
                 | UnknownProductException e) {
             throw new ImportFileException(filename, e);

@@ -1,5 +1,6 @@
 package erp;
 
+/** An imported product: its recommended price is the base price corrected by the customs tax. */
 public class ImportedProduct extends Product {
 
     @java.io.Serial

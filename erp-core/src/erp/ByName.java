@@ -1,5 +1,6 @@
 package erp;
 
+/** Search criterion: products whose name is the given term (regardless of case). */
 public class ByName implements SearchCriterion {
     @java.io.Serial
     private static final long serialVersionUID = 202611181523L;

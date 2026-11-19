@@ -3,7 +3,6 @@ package erp.app.main;
 import erp.ErpManager;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Advances the current date by a number of days, raising the delivery

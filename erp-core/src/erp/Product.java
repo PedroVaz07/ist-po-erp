@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.ArrayList;
 
+/** A product of the global registry. Its recommended price depends on its provenance (subclasses). */
 public abstract class Product implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202615112240L;
@@ -12,7 +13,7 @@ public abstract class Product implements Serializable {
     private final Category _category;
     private final int _basePrice;
     private final int _eta;
-    private List<Supply> _supplies = new ArrayList<>();
+    private final List<Supply> _supplies = new ArrayList<>();
 
     public Product(int id, String name, Category category, int basePrice, int eta) {
         _id = id;
@@ -47,8 +48,9 @@ public abstract class Product implements Serializable {
 
     public int totalUnits() {
         int total = 0;
-        for (Supply s : _supplies)
+        for (Supply s : _supplies) {
             total += s.getUnits();
+        }
         return total;
     }
 

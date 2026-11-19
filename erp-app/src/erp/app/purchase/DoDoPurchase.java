@@ -1,9 +1,13 @@
 package erp.app.purchase;
 
 import erp.ErpManager;
+import erp.app.exceptions.UnknownClientKeyException;
+import erp.app.exceptions.UnknownCompanyKeyException;
+import erp.basket.Basket;
+import erp.exceptions.UnknownClientException;
+import erp.exceptions.UnknownCompanyException;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Starts (or resumes) a purchase: it asks whose basket, at which company, and
@@ -18,12 +22,20 @@ class DoDoPurchase extends Command<ErpManager> {
 
     DoDoPurchase(ErpManager receiver) {
         super(Label.DO_PURCHASE, receiver);
-        //FIXME maybe define fields
+        addStringField("client", erp.app.client.Prompt.clientId());
+        addIntegerField("company", erp.app.company.Prompt.companyId());
     }
 
     @Override
     protected final void execute() throws CommandException {
-        //FIXME implement command
+        try {
+            Basket basket = _receiver.getBasket(stringField("client"), integerField("company"));
+            new erp.app.basket.Menu(_receiver, basket).open();
+        } catch (UnknownClientException e) {
+            throw new UnknownClientKeyException(e.getEmail());
+        } catch (UnknownCompanyException e) {
+            throw new UnknownCompanyKeyException(e.getId());
+        }
     }
 
 }

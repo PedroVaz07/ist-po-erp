@@ -31,7 +31,7 @@ class DoPerformSearch extends Command<ErpManager> {
     /**
      * The option array for a form field, from a list of keys given by the façade.
      */
-    private static String[] options(List<String> keys) {
+    private String[] options(List<String> keys) {
         return keys.toArray(String[]::new);
     }
 

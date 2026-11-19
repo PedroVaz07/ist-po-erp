@@ -1,5 +1,6 @@
 package erp;
 
+/** Search criterion: products whose category is the given term (regardless of case). */
 public class ByCategory implements SearchCriterion {
     @java.io.Serial
     private static final long serialVersionUID = 202611181536L;

@@ -10,7 +10,7 @@ public class Company implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 20261111558L;
     private final int _id;
-    private String _name;
+    private final String _name;
     private final Map<Integer, Supply> _supplies = new TreeMap<>();
 
     public Company(int id, String name) {

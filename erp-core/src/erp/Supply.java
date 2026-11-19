@@ -2,6 +2,7 @@ package erp;
 
 import java.io.Serializable;
 
+/** The supply of one product by one company: the units it holds and its price factor. */
 public class Supply implements Serializable {
     @java.io.Serial
     private static final long serialVersionUID = 202617111349L;

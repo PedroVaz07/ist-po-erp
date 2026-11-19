@@ -7,7 +7,6 @@ import erp.exceptions.UnknownCompanyException;
 import erp.exceptions.UnknownProductException;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Changes what a company holds of a product — the amount is added to its
@@ -36,9 +35,11 @@ class DoChangeProductInventory extends Command<ErpManager> {
             boolean changed = _receiver.changeInventory(companyId, productId, 
                                 integerField("amount"), realField("factor"));
 
-            if (changed) _display.addLine(Message.supplySuccessful(companyId, productId));
-
-            else { _display.addLine(Message.cannotChangeInventory(productId)); }
+            if (changed) {
+                _display.addLine(Message.supplySuccessful(companyId, productId));
+            } else {
+                _display.addLine(Message.cannotChangeInventory(productId));
+            }
         } catch (UnknownCompanyException e) {
             throw new UnknownCompanyKeyException(e.getId());
         } catch (UnknownProductException e) {
