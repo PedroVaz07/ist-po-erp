@@ -42,4 +42,16 @@ public class Company implements Serializable {
         return _supplies.values();
     }
 
+    public boolean supplies(Product product) {
+        return _supplies.containsKey(product.getId());
+    }
+
+    public int availableUnits(Product product) {
+        Supply supply = _supplies.get(product.getId());
+        if (supply == null) {
+            return 0;
+        }
+        return supply.getUnits();
+    }
+
 }
