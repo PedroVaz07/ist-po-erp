@@ -1,9 +1,9 @@
 package erp.app.basket;
 
 import erp.ErpManager;
+import erp.app.TextVisitor;
 import erp.basket.Basket;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /** Shows the basket: its header followed by one line per product. */
 class DoShowBasket extends BasketCommand {
@@ -14,7 +14,7 @@ class DoShowBasket extends BasketCommand {
 
     @Override
     protected final void execute() throws CommandException {
-        //FIXME implement command
+        _display.addLine(_manager.showBasket(_receiver, new TextVisitor()));
     }
 
 }

@@ -13,8 +13,10 @@ import pt.tecnico.uilib.menus.CommandException;
  * inventory and the factor replaces the previous one — starting the supply if
  * the company did not offer the product yet.
  *
- * <p>Reaching zero units only makes the product unavailable at that company: the
- * product itself stays in the system.</p>
+ * <p>
+ * Reaching zero units only makes the product unavailable at that company: the
+ * product itself stays in the system.
+ * </p>
  */
 class DoChangeProductInventory extends Command<ErpManager> {
 
@@ -32,8 +34,8 @@ class DoChangeProductInventory extends Command<ErpManager> {
         int productId = integerField("product");
 
         try {
-            boolean changed = _receiver.changeInventory(companyId, productId, 
-                                integerField("amount"), realField("factor"));
+            boolean changed = _receiver.changeInventory(companyId, productId,
+                    integerField("amount"), realField("factor"));
 
             if (changed) {
                 _display.addLine(Message.supplySuccessful(companyId, productId));

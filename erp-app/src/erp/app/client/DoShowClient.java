@@ -2,9 +2,7 @@ package erp.app.client;
 
 import erp.ErpManager;
 import erp.app.TextVisitor;
-import erp.app.exceptions.ClientRegistrationFailedException;
 import erp.app.exceptions.UnknownClientKeyException;
-import erp.exceptions.InvalidRegistrationException;
 import erp.exceptions.UnknownClientException;
 import pt.tecnico.uilib.menus.Command;
 import pt.tecnico.uilib.menus.CommandException;

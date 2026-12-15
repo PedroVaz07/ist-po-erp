@@ -1,11 +1,11 @@
 package erp.app.basket;
 
-import java.util.function.Predicate;
-
 import erp.ErpManager;
+import erp.app.TextVisitor;
+import erp.app.exceptions.NotEnoughInventoryException;
 import erp.basket.Basket;
+import erp.exceptions.InsufficientInventoryException;
 import pt.tecnico.uilib.menus.CommandException;
-//FIXME maybe import classes
 
 /**
  * Turns the basket into a purchase, shows it, and closes the menu.
@@ -19,12 +19,16 @@ import pt.tecnico.uilib.menus.CommandException;
 class DoCheckout extends BasketCommand {
 
     DoCheckout(ErpManager manager, Basket basket) {
-        super(true, Label.CHECKOUT, manager, basket, b -> true);
+        super(true, Label.CHECKOUT, manager, basket, b -> !b.isEmpty() && b.hasModality());
     }
 
     @Override
     protected final void execute() throws CommandException {
-        // FIXME implement command
+        try {
+            _display.addLine(_manager.checkout(_receiver, new TextVisitor()));
+        } catch (InsufficientInventoryException e) {
+            throw new NotEnoughInventoryException(e.getId());
+        }
     }
 
 }

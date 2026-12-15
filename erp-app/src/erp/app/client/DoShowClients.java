@@ -5,7 +5,6 @@ import java.util.List;
 import erp.ErpManager;
 import erp.app.TextVisitor;
 import pt.tecnico.uilib.menus.Command;
-import pt.tecnico.uilib.menus.CommandException;
 
 /**
  * Shows every client, ordered by name and then by identifier.

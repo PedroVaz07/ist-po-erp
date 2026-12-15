@@ -2,7 +2,6 @@ package erp.app.product;
 
 import erp.ErpManager;
 import pt.tecnico.uilib.menus.Command;
-import pt.tecnico.uilib.menus.CommandException;
 import erp.app.TextVisitor;
 
 /**
